@@ -6,6 +6,14 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<meta name="description" content="Client-side image optimization for SVG, PNG, and JPEG using jSquash and SVGO. Optimize images directly in your browser with no server upload." />
 		<title>PL Image Optimizer</title>
+		<script>
+			// Apply the saved or system theme before first paint to avoid a flash of the wrong theme.
+			(() => {
+				const stored = localStorage.getItem('theme')
+				const dark = stored ? stored === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
+				document.documentElement.classList.toggle('dark', dark)
+			})()
+		</script>
 	</head>
 
 	<body>
