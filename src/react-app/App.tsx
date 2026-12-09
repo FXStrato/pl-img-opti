@@ -14,6 +14,7 @@ import {
 import { Button } from './components/ui/button'
 import { Card, CardContent } from './components/ui/card'
 import { Tooltip } from './components/ui/tooltip'
+import { ThemeToggle } from './components/theme-toggle'
 import { cn, formatBytes } from './lib/utils'
 import { zipSync } from 'fflate'
 import type {
@@ -238,11 +239,12 @@ function App() {
 	return (
 		<div className="min-h-screen bg-background">
 			<header className="border-b">
-				<div className="container mx-auto px-4 py-4">
+				<div className="container mx-auto px-4 py-4 flex items-center justify-between">
 					<div className="flex items-center gap-3">
 						<IoBonfireSharp className="h-8 w-8 text-primary" aria-hidden="true" />
 						<h1 className="text-2xl font-bold">PL Image Optimizer</h1>
 					</div>
+					<ThemeToggle />
 				</div>
 			</header>
 
@@ -442,7 +444,7 @@ function App() {
 														</div>
 													)}
 														{file.status === 'done' && (
-															<div className="flex items-center gap-2 text-green-600">
+															<div className="flex items-center gap-2 text-green-600 dark:text-green-400">
 																<RiCheckLine aria-hidden="true" />
 																<span className="text-sm">Done</span>
 															</div>
@@ -498,7 +500,7 @@ function App() {
 										</div>
 										<div>
 											<span className="text-muted-foreground">Saved: </span>
-											<span className="font-medium text-green-600">
+											<span className="font-medium text-green-600 dark:text-green-400">
 												{totalSavings}%
 											</span>
 										</div>

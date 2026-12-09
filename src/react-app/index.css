@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
 	--color-background: oklch(100% 0 0);
 	--color-foreground: oklch(9% 0.03 285.82);
@@ -19,6 +21,27 @@
 	--color-input: oklch(91% 0.01 264);
 	--color-ring: oklch(53% 0.22 264);
 	--radius: 0.5rem;
+}
+
+.dark {
+	color-scheme: dark;
+	--color-background: oklch(15% 0.02 270);
+	--color-foreground: oklch(97% 0.01 264);
+	--color-card: oklch(19% 0.02 270);
+	--color-card-foreground: oklch(97% 0.01 264);
+	--color-primary: oklch(65% 0.19 264);
+	--color-primary-foreground: oklch(15% 0.02 270);
+	--color-secondary: oklch(28% 0.02 264);
+	--color-secondary-foreground: oklch(97% 0.01 264);
+	--color-muted: oklch(28% 0.02 264);
+	--color-muted-foreground: oklch(72% 0.02 264);
+	--color-accent: oklch(28% 0.02 264);
+	--color-accent-foreground: oklch(97% 0.01 264);
+	--color-destructive: oklch(65% 0.2 25);
+	--color-destructive-foreground: oklch(97% 0.01 264);
+	--color-border: oklch(30% 0.02 264);
+	--color-input: oklch(30% 0.02 264);
+	--color-ring: oklch(65% 0.19 264);
 }
 
 * {
